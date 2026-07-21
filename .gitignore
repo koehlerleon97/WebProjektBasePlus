@@ -1,0 +1,47 @@
+# ==============================================================================
+# Gitignore for WebProjektBasePlus
+# ==============================================================================
+
+# --- OS / Editor Specific ---
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+*.tmp
+
+# --- Node.js / Frontend Build Tools (Tailwind, etc.) ---
+# Niemals die riesigen Abhängigkeiten hochladen!
+node_modules/
+dist/
+build/
+.eslintcache
+
+# --- Environment Variables ---
+# Sensible Daten oder lokale Pfade gehören nicht ins Repo
+.env
+.env.local
+.env.development.local
+.env.test.log
+
+# --- Docker / Database ---
+# Wenn du Datenbank-Daten lokal in einem Ordner speicherst (z.B. db_data),
+# muss dieser ignoriert werden, da er extrem groß ist und nur binär.
+db_data/
+mysql_data/
+wordpress_data/
+
+# --- WordPress Specific ---
+# Falls du irgendwelche WordPress-Cache-Plugins oder temporäre Dateien
+# innerhalb deines Theme-Ordners hast:
+wp-content/cache/
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/languages/
+
+# --- Files created by tools ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Note Files ---
+note.md
