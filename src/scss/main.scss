@@ -1,0 +1,56 @@
+// ==========================================================================
+// 1. BRAND COLOR PALETTE (Definition der Design-System-Farben)
+// ==========================================================================
+$brand-teal:    #3AAFA9;
+$brand-sand:    #979075;
+$brand-dark:    #3D3E42;
+$brand-light:   #F4F4F1;
+$brand-grey:    #64666B;
+$brand-offwhite:#FFFFFF;
+$brand-bg-alt:  #E9E9EA;
+
+// ==========================================================================
+// 2. BOOTSTRAP OVERRIDES (Überschreiben des Frameworks)
+// ==========================================================================
+// Wir ändern die Kernfarben, damit Bootstrap "deine" Farben nutzt.
+$primary:       $brand-teal;
+$secondary:     #979075; // Deine Farbe aus der Liste
+$light:         $brand-light;
+$dark:          $brand-dark;
+$body-bg:       #FFFFFF;
+$body-color:    $brand-dark;
+
+// Hier kannst du auch die Border-Radius oder Spacing global anpassen,
+// falls gewünscht. Für jetzt halten wir es clean.
+
+// ==========================================================================
+// 3. IMPORT BOOTSTRAP
+// ==========================================================================
+@use "bootstrap/scss/bootstrap";
+
+// ==========================================================================
+// 4. CUSTOM LAYOUT COMPONENTS (Deine Wrapper-Logik)
+// ==========================================================================
+
+/**
+ * .container-max
+ * Ein Wrapper, der für hochauflösende Displays (1920px) optimiert ist.
+ * Er verhindert, dass Inhalte auf riesigen Monitoren "auseinanderlaufen".
+ */
+.container-max {
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;  // Standard Gutter (Abstand zum Rand)
+    padding-right: 1rem;
+}
+
+/**
+ * .section-padding
+ * Ein Hilfs-Utility für ein professionelles vertikales Spacing zwischen Sektionen.
+ */
+.section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
