@@ -9,10 +9,10 @@
 <body class="bg-light"> <!-- Nutzt das Bootstrap bg-light (dein F4F4F1) -->
 
     <!-- Der Haupt-Wrapper für die gesamte Website -->
-    <div class="container-max">
+    <div class="container-max px-0">
 
         <!-- Header Bereich -->
-        <header class="py-3 border-bottom mb-4">
+        <header class="border-bottom">
             <?php get_template_part('template-parts/header'); ?>
         </header>
 

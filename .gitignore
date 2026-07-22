@@ -45,3 +45,6 @@ yarn-error.log*
 
 # --- Note Files ---
 note.md
+
+# --- Assets ---
+/klinika-landingpage-assets/

@@ -1,5 +1,5 @@
 // ==========================================================================
-// 1. BRAND COLOR PALETTE (Definition der Design-System-Farben)
+// 1. BRAND COLOR PALETTE (Design-System)
 // ==========================================================================
 $brand-teal:    #3AAFA9;
 $brand-sand:    #979075;
@@ -10,47 +10,149 @@ $brand-offwhite:#FFFFFF;
 $brand-bg-alt:  #E9E9EA;
 
 // ==========================================================================
-// 2. BOOTSTRAP OVERRIDES (Überschreiben des Frameworks)
+// 2. BRAND TYPOGRAPHY (Zentrale Schrift-Variablen)
 // ==========================================================================
-// Wir ändern die Kernfarben, damit Bootstrap "deine" Farben nutzt.
-$primary:       $brand-teal;
-$secondary:     #979075; // Deine Farbe aus der Liste
-$light:         $brand-light;
-$dark:          $brand-dark;
-$body-bg:       #FFFFFF;
-$body-color:    $brand-dark;
-
-// Hier kannst du auch die Border-Radius oder Spacing global anpassen,
-// falls gewünscht. Für jetzt halten wir es clean.
+$font-primary: 'Sofia Pro', sans-serif;
 
 // ==========================================================================
-// 3. IMPORT BOOTSTRAP
+// 3. BOOTSTRAP OVERRIDES & MODERN IMPORT
 // ==========================================================================
-@use "bootstrap/scss/bootstrap";
+// Wir laden Bootstrap und geben ihm einen sauberen Namen (Namespace)
+@use "bootstrap/scss/bootstrap" with (
+  $primary:       $brand-teal,
+  $secondary:     $brand-sand,
+  $light:         $brand-light,
+  $dark:          $brand-dark,
+  $body-bg:       #FFFFFF,
+  $body-color:    $brand-dark
+);
 
 // ==========================================================================
-// 4. CUSTOM LAYOUT COMPONENTS (Deine Wrapper-Logik)
+// 4. CORE LAYOUT COMPONENTS
 // ==========================================================================
 
-/**
- * .container-max
- * Ein Wrapper, der für hochauflösende Displays (1920px) optimiert ist.
- * Er verhindert, dass Inhalte auf riesigen Monitoren "auseinanderlaufen".
- */
 .container-max {
     width: 100%;
     max-width: 1920px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;  // Standard Gutter (Abstand zum Rand)
-    padding-right: 1rem;
 }
 
-/**
- * .section-padding
- * Ein Hilfs-Utility für ein professionelles vertikales Spacing zwischen Sektionen.
- */
 .section-padding {
     padding-top: 5rem;
     padding-bottom: 5rem;
+}
+
+// ==========================================================================
+// 5. SITE HEADER
+// ==========================================================================
+.site-header {
+    background-color: $brand-offwhite;
+    border-bottom: 1px solid $brand-bg-alt;
+
+    // Mobile First Standard
+    padding-top: 1.5rem;       
+    padding-bottom: 1.5rem;    
+    padding-left: 1.25rem;     
+    padding-right: 1.25rem;
+
+    // RICHTIGE NUTZUNG: Da Bootstrap über @use geladen wurde, 
+    // rufen wir das Mixin über bootstrap.media-breakpoint-up auf!
+    @include bootstrap.media-breakpoint-up(md) {
+        padding-top: 4.0625rem;    
+        padding-bottom: 4.0625rem;
+        padding-left: 4.0625rem;
+        padding-right: 4.0625rem;
+    }
+}
+
+.header-logo {
+    width: 8.125rem;    
+    height: 2.625rem;   
+    display: block;
+
+    a, img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    @include bootstrap.media-breakpoint-up(md) {
+        width: 12.375rem;   
+        height: 4rem;       
+    }
+}
+
+.mobile-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;             
+    height: 2.5rem;            
+    border-radius: 50%;        
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+
+    svg {
+        width: 1.125rem;       
+        height: 1.125rem;
+    }
+
+    &:hover, &:focus {
+        transform: scale(1.05);
+        color: #FFFFFF;
+    }
+
+    &--phone { background-color: $brand-sand; }
+    &--email { background-color: $brand-teal; }
+}
+
+.header-phone {
+    font-family: $font-primary; 
+    font-size: 1.5rem;          
+    color: $brand-grey;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+
+    &:hover, &:focus {
+        color: $brand-teal;
+    }
+    
+    svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        vertical-align: middle;
+    }
+}
+
+// ==========================================================================
+// 6. BUTTONS (GLOBAL BRAND UI)
+// ==========================================================================
+.btn-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 4.0625rem;          
+    padding-left: 2.5rem;       
+    padding-right: 2.5rem;
+    min-width: 14.375rem;       
+    background-color: $brand-teal;
+    border-radius: 2rem;        
+    border: 2px solid $brand-teal;
+    transition: all 0.2s ease-in-out;
+
+    font-family: $font-primary; 
+    font-size: 1.25rem;         
+    font-weight: 400;           
+    color: #FFFFFF;
+    text-decoration: none;
+    letter-spacing: 0px;
+
+    &:hover, &:focus {
+        background-color: transparent;
+        color: $brand-teal;
+        outline: none;
+    }
 }
