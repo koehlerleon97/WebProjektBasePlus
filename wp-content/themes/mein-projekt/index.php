@@ -72,12 +72,12 @@
         </main>
 
         <!-- Footer Bereich -->
-        <footer class="py-4 mt-5 border-top text-center text-muted">
-            <small>&copy; <?php echo date("Y"); ?> WebProjectBasePlus. All rights reserved.</small>
+        <?php wp_footer(); ?>
+        <footer class="">
+            <?php get_template_part('template-parts/footer'); ?>
         </footer>
-
     </div> <!-- Ende container-max -->
 
-    <?php wp_footer(); ?>
+
 </body>
 </html>
