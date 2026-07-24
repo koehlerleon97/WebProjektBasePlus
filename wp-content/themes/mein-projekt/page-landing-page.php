@@ -1,3 +1,11 @@
+<?php
+/**
+ * Template Name: Landing Page Builder
+ *
+ * Dies ist das Master-Template für deine Landing Pages.
+ * Es stellt die korrekte HTML-Struktur (Wrapper & Body) wieder her.
+ */
+?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
