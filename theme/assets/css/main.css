@@ -11673,17 +11673,11 @@ textarea.form-control-lg {
  */
 .site-footer {
   background-color: #64666B;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
 @media (min-width: 768px) {
   .site-footer {
-    padding-top: 1.375rem;
-    padding-bottom: 1.375rem;
-    padding-left: 4.0625rem;
-    padding-right: 4.0625rem;
+    padding: 1.375rem 4.0625rem;
   }
 }
 .site-footer .footer-copyright {
@@ -11692,7 +11686,6 @@ textarea.form-control-lg {
   font-weight: 400;
   line-height: 1.66;
   color: #FFFFFF;
-  letter-spacing: 0px;
   text-align: left;
 }
 .site-footer .footer-socials {
@@ -11704,7 +11697,6 @@ textarea.form-control-lg {
   font-weight: 400;
   line-height: 1.66;
   color: #FFFFFF;
-  letter-spacing: 0px;
   text-decoration: none;
   transition: opacity 0.2s ease-in-out;
 }
