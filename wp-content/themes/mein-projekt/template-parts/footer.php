@@ -7,10 +7,10 @@
  */
 
     // Daten aus SCF Option Page laden
-    $imprint_text       = get_field('impressum_link_text', 'option');
-    $imprint_url        = get_field('impressum_url', 'option');
-    $privacy_policy_text = get_field('datenschutz_link_text', 'option');
-    $privacy_policy_url  = get_field('datenschutz_url', 'option');
+    $imprint_text       = get_field('impressum_link_text', 'options');
+    $imprint_url        = get_field('impressum_url', 'options');
+    $privacy_policy_text = get_field('datenschutz_link_text', 'options');
+    $privacy_policy_url  = get_field('datenschutz_url', 'options');
 
     // Fallbacks, falls die Felder in der Option Page nicht befüllt sind
     $imprint_text       = $imprint_text ?: 'Imprint';

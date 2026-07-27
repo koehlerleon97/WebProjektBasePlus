@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build:css": "sass src/scss/main.scss theme/assets/css/main.css --style compressed --load-path=node_modules --quiet-deps",
-    "watch:css": "sass --watch src/scss/main.scss:theme/assets/css/main.css --load-path=node_modules --quiet-deps"
+    "build:css": "sass src/scss/main.scss wp-content/themes/mein-projekt/assets/css/main.css --style compressed --load-path=node_modules --quiet-deps",
+    "watch:css": "sass --watch src/scss/main.scss:wp-content/themes/mein-projekt/assets/css/main.css --load-path=node_modules --quiet-deps"
   },
   "keywords": [],
   "author": "",
