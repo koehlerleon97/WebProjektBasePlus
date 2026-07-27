@@ -11,6 +11,7 @@ services:
       - ./mysql_data:/var/lib/mysql:Z
   wordpress:
     image: wordpress:latest
+    user: "${USER_ID}:${GROUP_ID}"
     restart: always
     ports:
       - "8081:80"
