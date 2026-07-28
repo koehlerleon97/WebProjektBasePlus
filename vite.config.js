@@ -10,6 +10,7 @@ export default defineConfig({
                 // Es unterdrückt alle Deprecation-Warnungen aus
                 // Dateien, die in node_modules liegen (wie Bootstrap).
                 quietDeps: true,
+                silenceDeprecations: ['color-functions', 'global-builtin'],
             },
         },
     },
