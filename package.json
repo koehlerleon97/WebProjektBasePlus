@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build:css": "sass src/scss/main.scss theme/assets/css/main.css --style compressed --load-path=node_modules --quiet-deps",
-    "watch:css": "sass --watch src/scss/main.scss:theme/assets/css/main.css --load-path=node_modules --quiet-deps"
+    "dev": "vite",
+    "build": "vite build"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +13,10 @@
   "type": "commonjs",
   "dependencies": {
     "bootstrap": "^5.3.8",
-    "sass": "^1.101.3"
+    "swiper": "^14.0.6"
+  },
+  "devDependencies": {
+    "sass": "^1.102.0",
+    "vite": "^8.1.5"
   }
 }

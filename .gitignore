@@ -48,3 +48,7 @@ note.md
 
 # --- Assets ---
 /klinika-landingpage-assets/
+
+# --- Vite & Build Tools ---
+.vite/
+__MACOSX/
