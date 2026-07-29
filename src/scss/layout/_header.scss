@@ -1,0 +1,77 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/bootstrap-config' as bootstrap;
+
+.site-header {
+    background-color: $brand-offwhite;
+
+    padding-top: 1.5rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+
+    @include bootstrap.media-breakpoint-up(md) {
+        padding-top: 4.0625rem;
+        padding-left: 4.0625rem;
+        padding-right: 4.0625rem;
+    }
+}
+
+.header-logo {
+    width: 8.125rem;
+    height: 2.625rem;
+    display: block;
+
+    a, img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    @include bootstrap.media-breakpoint-up(md) {
+        width: 12.375rem;
+        height: 4rem;
+    }
+}
+
+.mobile-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: $brand-offwhite;
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+
+    svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    &:hover, &:focus {
+        transform: scale(1.05);
+        color: $brand-offwhite;
+    }
+
+    &--phone { background-color: $brand-sand; }
+    &--email { background-color: $brand-teal; }
+}
+
+.header-phone {
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    color: $brand-grey;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+
+    &:hover, &:focus {
+        color: $brand-teal;
+    }
+
+    svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        vertical-align: middle;
+    }
+}

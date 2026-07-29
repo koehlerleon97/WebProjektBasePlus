@@ -1,0 +1,18 @@
+@use '../abstracts/variables' as *;
+
+@forward "bootstrap/scss/bootstrap" with (
+  $primary:       $brand-teal,
+  $secondary:     $brand-sand,
+  $light:         $brand-light,
+  $dark:          $brand-dark,
+  $body-bg:       $brand-offwhite,
+  $body-color:    $brand-dark,
+
+  $theme-colors: (
+    "primary":    $brand-teal,
+    "secondary":  $brand-sand,
+    "light":      $brand-light,
+    "dark":       $brand-dark,
+    "brand-grey": $brand-grey
+  )
+);

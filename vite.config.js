@@ -6,11 +6,18 @@ export default defineConfig({
     css: {
         preprocessorOptions: {
             scss: {
-                // Das hier ist der Zaubertrick:
-                // Es unterdrückt alle Deprecation-Warnungen aus
-                // Dateien, die in node_modules liegen (wie Bootstrap).
+                // Das hier ist der wichtigste Teil:
+                // Es sagt Sass: "Ignoriere ALLE Warnungen, die aus node_modules kommen"
+                // Das ist dein Hauptschutz gegen die Bootstrap-Warnungen!
                 quietDeps: true,
-                silenceDeprecations: ['color-functions', 'global-builtin'],
+
+                // Wir behalten nur die Warnungen bei, die wirklich existieren
+                // und die wir gezielt unterdrücken wollen (falls quietDeps mal nicht reicht).
+                // Wir entfernen 'global' und 'global-builtin', da diese die Fehler auslösen.
+                silenceDeprecations: ['color-functions', 'import'],
+
+                includePaths: ['src/scss'],
+                loadPaths: ['src/scss']
             },
         },
     },

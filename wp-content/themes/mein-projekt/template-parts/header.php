@@ -7,10 +7,10 @@
  */
 
     // Custom Fields aus der globalen SCF-Optionenseite auslesen
-    $phone_number  = get_field('header_phone_number', 'option');
-    $email_address = get_field('header_email_address', 'option'); 
-    $button_text   = get_field('header_button_text', 'option');
-    $button_url    = get_field('header_button_url', 'option');
+    $phone_number  = get_field('header_phone_number', 'options');
+    $email_address = get_field('header_email_address', 'options'); 
+    $button_text   = get_field('header_button_text', 'options');
+    $button_url    = get_field('header_button_url', 'options');
 
     // Lokale Fallbacks zur Absicherung des Layouts bei leerer Datenbank
     $phone_number  = $phone_number ?: '+49 00 000 000 0';

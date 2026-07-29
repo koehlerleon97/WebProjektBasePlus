@@ -1,0 +1,14 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/bootstrap-config' as bootstrap;
+
+.container-max {
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}

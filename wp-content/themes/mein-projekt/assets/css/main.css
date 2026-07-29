@@ -11591,16 +11591,13 @@ textarea.form-control-lg {
 
 .site-header {
   background-color: #FFFFFF;
-  border-bottom: 1px solid #E9E9EA;
   padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 }
 @media (min-width: 768px) {
   .site-header {
     padding-top: 4.0625rem;
-    padding-bottom: 4.0625rem;
     padding-left: 4.0625rem;
     padding-right: 4.0625rem;
   }
@@ -11666,24 +11663,13 @@ textarea.form-control-lg {
   vertical-align: middle;
 }
 
-/**
- * .site-footer
- * Der Fußbereich der Website. Übernimmt das Layout und die Farben komplett im SCSS,
- * analog zum Aufbau unseres .site-header.
- */
 .site-footer {
   background-color: #64666B;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
 @media (min-width: 768px) {
   .site-footer {
-    padding-top: 1.375rem;
-    padding-bottom: 1.375rem;
-    padding-left: 4.0625rem;
-    padding-right: 4.0625rem;
+    padding: 1.375rem 4.0625rem;
   }
 }
 .site-footer .footer-copyright {
@@ -11692,7 +11678,6 @@ textarea.form-control-lg {
   font-weight: 400;
   line-height: 1.66;
   color: #FFFFFF;
-  letter-spacing: 0px;
   text-align: left;
 }
 .site-footer .footer-socials {
@@ -11704,7 +11689,6 @@ textarea.form-control-lg {
   font-weight: 400;
   line-height: 1.66;
   color: #FFFFFF;
-  letter-spacing: 0px;
   text-decoration: none;
   transition: opacity 0.2s ease-in-out;
 }
@@ -11716,25 +11700,279 @@ textarea.form-control-lg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 4.0625rem;
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
-  min-width: 14.375rem;
+  height: 55px;
+  width: 100%;
+  max-width: 314px;
   background-color: #3AAFA9;
-  border-radius: 2rem;
   border: 2px solid #3AAFA9;
+  border-radius: 28px;
+  padding: 0;
   transition: all 0.2s ease-in-out;
   font-family: "Sofia Pro", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 40px;
   color: #FFFFFF;
   text-decoration: none;
   letter-spacing: 0px;
+  text-align: center;
 }
 .btn-brand:hover, .btn-brand:focus {
   background-color: transparent;
   color: #3AAFA9;
+  border-color: #3AAFA9;
   outline: none;
+}
+@media (min-width: 768px) {
+  .btn-brand {
+    height: 4.0625rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    width: auto;
+    max-width: none;
+    min-width: 14.375rem;
+    background-color: #3AAFA9;
+    border-color: #3AAFA9;
+    border-radius: 2rem;
+    font-family: "Sofia Pro", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: normal;
+  }
+}
+
+section.hero-section {
+  background-color: #FFFFFF;
+  min-height: auto;
+  height: auto;
+  padding-top: 30px;
+  padding-bottom: 60px;
+  position: relative;
+}
+@media (min-width: 768px) {
+  section.hero-section {
+    min-height: calc(100dvh - 130px);
+    padding-top: 140px;
+    padding-bottom: 100px;
+  }
+}
+section.hero-section .hero-background-path {
+  display: none;
+}
+@media (min-width: 768px) {
+  section.hero-section .hero-background-path {
+    display: block;
+    position: absolute;
+    top: 96px;
+    left: -430px;
+    width: 698px;
+    height: 608px;
+    background-color: #F4F4F1;
+    border-radius: 0 100% 100% 0/0 50% 50% 0;
+    transform: scaleY(-1);
+    opacity: 1;
+    z-index: 0;
+  }
+}
+section.hero-section .hero-text-column {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 768px) {
+  section.hero-section .hero-text-column {
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+  }
+}
+section.hero-section .hero-title {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: bold;
+  color: #64666B;
+  text-align: left;
+  letter-spacing: 0px;
+  max-width: 350px;
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+@media (min-width: 992px) {
+  section.hero-section .hero-title {
+    font-size: 42px;
+    line-height: 52px;
+    max-width: 500px;
+    margin-top: 0;
+    margin-bottom: 30px;
+  }
+}
+@media (min-width: 1400px) {
+  section.hero-section .hero-title {
+    font-size: 60px;
+    line-height: 70px;
+    color: #64666B;
+    max-width: 639px;
+    margin-bottom: 40px;
+  }
+}
+section.hero-section .hero-bullets {
+  margin: 0 0 30px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  section.hero-section .hero-bullets {
+    display: inline-block;
+    max-width: 480px;
+    margin: 0;
+  }
+}
+section.hero-section .hero-bullets li {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 500;
+  color: #979075;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  width: 100%;
+  max-width: 320px;
+}
+@media (min-width: 992px) {
+  section.hero-section .hero-bullets li {
+    font-size: 24px;
+    line-height: 38px;
+    max-width: none;
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1400px) {
+  section.hero-section .hero-bullets li {
+    font-size: 26px;
+    line-height: 45px;
+    color: #979075;
+  }
+}
+section.hero-section .hero-bullets .bullet-icon {
+  color: #3AAFA9;
+  font-weight: bold;
+  user-select: none;
+}
+section.hero-section .hero-btn-container {
+  margin-bottom: 30px;
+}
+@media (min-width: 768px) {
+  section.hero-section .hero-btn-container {
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
+}
+section.hero-section .hero-design-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 20px;
+  padding-left: 16px;
+  transform: matrix(1, 0.02, -0.02, 1, 0, 0);
+}
+@media (min-width: 768px) {
+  section.hero-section .hero-design-img {
+    margin-bottom: 0;
+    padding-left: 0;
+    width: 45vw;
+    max-width: 600px;
+    transform: matrix(1, 0.02, -0.02, 1, 20, -100);
+    transform-origin: right center;
+  }
+}
+@media (min-width: 992px) {
+  section.hero-section .hero-design-img {
+    width: 46vw;
+    max-width: 750px;
+    transform: matrix(1, 0.02, -0.02, 1, 40, -60);
+  }
+}
+@media (min-width: 1400px) {
+  section.hero-section .hero-design-img {
+    width: 48vw;
+    max-width: 897px;
+    transform: matrix(1, 0.02, -0.02, 1, 60, 0);
+  }
+}
+section.hero-section .scroll-info {
+  margin-top: 20px;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  section.hero-section .scroll-info {
+    margin-top: 114px;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+}
+section.hero-section .scroll-info .scroll-circle {
+  width: 100px;
+  height: 100px;
+  border: 1px dashed #64666B;
+  border-radius: 50%;
+  color: #64666B;
+  flex-shrink: 0;
+  z-index: 1;
+  margin-bottom: 12px;
+}
+section.hero-section .scroll-info .scroll-circle svg {
+  width: 16px;
+  height: 16px;
+  animation: gentle-bounce 2s infinite ease-in-out;
+}
+@media (min-width: 768px) {
+  section.hero-section .scroll-info .scroll-circle {
+    width: 140px;
+    height: 140px;
+    margin-bottom: 0;
+  }
+  section.hero-section .scroll-info .scroll-circle svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+section.hero-section .scroll-info .scroll-text {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #64666B;
+  z-index: 2;
+  margin-left: 0;
+}
+@media (min-width: 768px) {
+  section.hero-section .scroll-info .scroll-text {
+    font-size: 18px;
+    line-height: 40px;
+    margin-left: -15px;
+    width: 230px;
+    height: 23px;
+  }
+}
+section.hero-section .mobile-scroll-container {
+  padding-left: 0;
+}
+@keyframes gentle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
