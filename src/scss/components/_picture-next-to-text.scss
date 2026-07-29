@@ -1,0 +1,136 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/bootstrap-config' as bootstrap;
+
+/**
+ * Component: Picture next to Text
+ * Description: Responsive section with image and text.
+ * Mobile: Image top, Text bottom with 20px side padding.
+ * Desktop: Side-by-side layout.
+ */
+.picture-next-to-text {
+    background-color: $brand-offwhite;
+    width: 100%;
+    overflow: hidden;
+
+    // --- 1. BASIS (MOBILE FIRST) ---
+    .pic-text-left-column {
+        padding: 0 20px 20px 20px;
+    }
+
+    .pic-text-right-column {
+        padding: 0 20px;
+    }
+
+    .pic-image-wrapper {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 350 / 337;
+        border-radius: 10px;
+    }
+
+    .pic-img-custom {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 10px;
+    }
+
+    .pic-heading {
+        font-family: $font-primary;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 34px;
+        color: $brand-grey;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .pic-text {
+        font-family: $font-primary;
+        font-size: 18px;
+        line-height: 28px;
+        color: $brand-grey;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .pic-cta {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .btn-brand {
+        width: 270px;
+        height: 55px;
+        background-color: $brand-teal;
+        border-radius: 28px;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        font-size: 18px;
+        line-height: 40px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    // --- 2. DESKTOP (Ab 768px / md) ---
+    @include bootstrap.media-breakpoint-up(md) {
+        .pic-text-left-column,
+        .pic-text-right-column {
+            padding: 0;
+        }
+
+        .pic-image-wrapper {
+            width: 440px;
+            height: 470px;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+
+        .pic-content {
+            max-width: 590px;
+        }
+
+        .pic-heading {
+            font-size: 44px;
+            line-height: 54px;
+            margin-bottom: 25px;
+        }
+
+        .pic-text {
+            font-size: 20px;
+            line-height: 30px;
+            margin-bottom: 30px;
+        }
+
+        .pic-cta {
+            margin-top: 3rem;
+        }
+
+        .btn-brand {
+            width: 320px;
+            height: 65px;
+            border-radius: 32px;
+            font-size: 18px;
+            line-height: 40px;
+        }
+    }
+
+    // --- 3. TRANSITION (Tablet / 992px) ---
+    @media (max-width: 991.98px) {
+
+        .pic-text-left-column{
+            padding-right: 20px;
+        }
+        
+        .pic-image-wrapper {
+            transform: none;
+            width: 100%;
+            border-radius: 0;
+        }
+    }
+}
