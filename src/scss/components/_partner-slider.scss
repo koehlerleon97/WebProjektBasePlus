@@ -52,6 +52,8 @@
         margin-top: 30px;
         z-index: 20;
 
+        height: 40px;
+
         @include bootstrap.media-breakpoint-up(md) {
             justify-content: flex-start;
             margin-top: 40px;
