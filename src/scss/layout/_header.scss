@@ -1,24 +1,34 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/bootstrap-config' as bootstrap;
 
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    
+    @include bootstrap.media-breakpoint-up(md) {
+        position: static;
+    }
+}
+
 .site-header {
     background-color: $brand-offwhite;
 
-    padding-top: 1.5rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    // Mobile Padding (via Variable)
+    padding: $header-padding-mobile;
 
     @include bootstrap.media-breakpoint-up(md) {
-        padding-top: 4.0625rem;
-        padding-left: 4.0625rem;
-        padding-right: 4.0625rem;
+        // Desktop Padding (via Variable)
+        padding: $header-padding-desktop;
     }
 }
 
 .header-logo {
-    width: 8.125rem;
-    height: 2.625rem;
     display: block;
+    // Mobile Dimensions
+    width: $logo-width-mobile;
+    height: $logo-height-mobile;
 
     a, img {
         display: block;
@@ -28,8 +38,9 @@
     }
 
     @include bootstrap.media-breakpoint-up(md) {
-        width: 12.375rem;
-        height: 4rem;
+        // Desktop Dimensions
+        width: $logo-width-desktop;
+        height: $logo-height-desktop;
     }
 }
 
@@ -37,15 +48,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
+    width: $icon-btn-size;
+    height: $icon-btn-size;
+    border-radius: $radius-circle;
     color: $brand-offwhite;
     text-decoration: none;
     transition: transform 0.2s ease-in-out;
 
     svg {
-        width: 1.125rem;
+        width: 1.125rem; // Entspricht 18px (oder alternativ $font-size-sm)
         height: 1.125rem;
     }
 
@@ -60,7 +71,7 @@
 
 .header-phone {
     font-family: $font-primary;
-    font-size: 1.5rem;
+    font-size: $font-size-md; // 1.5rem = 24px
     color: $brand-grey;
     text-decoration: none;
     transition: color 0.2s ease-in-out;
@@ -70,8 +81,8 @@
     }
 
     svg {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: $font-size-md; // 1.5rem
+        height: $font-size-md; // 1.5rem
         vertical-align: middle;
     }
 }

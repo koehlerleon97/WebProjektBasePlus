@@ -1,15 +1,175 @@
 // ==========================================================================
-// 1. BRAND COLOR PALETTE (Design-System)
+// 1. BRAND COLOR PALETTE
 // ==========================================================================
-$brand-teal:    #3AAFA9;
-$brand-sand:    #979075;
-$brand-dark:    #3D3E42;
-$brand-light:   #F4F4F1;
-$brand-grey:    #64666B;
+$brand-teal:     #3AAFA9;
+$brand-sand:     #979075;
+$brand-dark:     #3D3E42;
+$brand-light:    #F4F4F1;
+$brand-grey:     #64666B;
 $brand-offwhite: #FFFFFF;
-$brand-bg-alt:   #E9E9EA;
+$brand-bg-alt:   #E0E0E2;
 
 // ==========================================================================
-// 2. BRAND TYPOGRAPHY (Zentrale Schrift-Variablen)
+// 2. TYPOGRAPHY (Scale System)
 // ==========================================================================
 $font-primary: 'Sofia Pro', sans-serif;
+
+// Font Sizes
+$font-size-xs:   15px;
+$font-size-sm:   18px;
+$font-size-base: 20px;
+$font-size-md:   24px;
+$font-size-lg:   30px;
+$font-size-xl:   44px;
+$font-size-xxl:  60px;
+
+// Line Heights
+$line-height-xs:   24px;
+$line-height-sm:   28px;
+$line-height-base: 34px;
+$line-height-md:   40px;
+$line-height-lg:   54px;
+$line-height-xl:   70px;
+
+// ==========================================================================
+// 3. BORDER RADIUS & SPACING
+// ==========================================================================
+$radius-sm:   10px;
+$radius-md:   28px;
+$radius-lg:   32px;
+$radius-circle: 50%;
+
+$spacing-mobile: 20px;
+$spacing-desktop: 40px;
+
+// Zusätzliche Hilfsvariablen für die Komponenten-Konsistenz
+$btn-height-mobile: 55px;
+$btn-height-desktop: 65px;
+
+// ==========================================================================
+// HEADER & FOOTER SPECIFIC
+// ==========================================================================
+
+// --- Header ---
+$header-padding-mobile: 1.5rem 1.25rem;
+$header-padding-desktop: 4.0625rem 4.0625rem;
+
+$logo-width-mobile: 8.125rem;
+$logo-height-mobile: 2.625rem;
+$logo-width-desktop: 12.375rem;
+$logo-height-desktop: 4rem;
+
+$icon-btn-size: 2.5rem;
+
+// --- Footer ---
+$footer-padding-mobile: 1.5rem 1.25rem;
+$footer-padding-desktop: 1.375rem 4.0625rem;
+
+// Typography Footer
+$footer-font-size: $font-size-sm; // 1.125rem
+$footer-line-height: 1.66;
+
+
+// ==========================================================================
+// HERO SECTION SPECIFIC
+// ==========================================================================
+
+// --- Mobile (Base) ---
+$hero-title-mobile-size: 30px;
+$hero-title-mobile-lh: 36px;
+$hero-spacing-mobile-title-bullets: 15px;
+
+$hero-bullet-mobile-size: 22px;
+$hero-bullet-mobile-lh: 26px;
+$hero-bullet-paragraph-spacing: 16px;
+$hero-spacing-mobile-bullets-btn: 28px;
+
+$hero-btn-mobile-size: 18px;
+$hero-btn-mobile-lh: 40px;
+$hero-spacing-mobile-btn-scroll: 35px;
+
+$hero-scroll-mobile-size: 16px;
+$hero-scroll-mobile-lh: 40px;
+
+// --- Tablet (Zwischenschritt) ---
+$hero-title-tablet-size: 42px;
+$hero-title-tablet-lh: 52px;
+$hero-spacing-tablet-title-bullets: 20px;
+
+$hero-bullet-tablet-size: 24px;
+$hero-bullet-tablet-lh: 34px;
+$hero-spacing-tablet-bullets-btn: 36px;
+
+$hero-btn-tablet-size: 18px;
+$hero-btn-tablet-lh: 40px;
+$hero-spacing-tablet-btn-scroll: 60px;
+
+$hero-scroll-tablet-size: 18px;
+$hero-scroll-tablet-lh: 40px;
+
+// --- Desktop ---
+$hero-title-desktop-size: 60px;
+$hero-title-desktop-lh: 70px;
+$hero-spacing-desktop-title-bullets: 20px;
+
+$hero-bullet-desktop-size: 26px;
+$hero-bullet-desktop-lh: 45px;
+$hero-spacing-desktop-bullets-btn: 48px;
+
+$hero-btn-desktop-size: 20px;
+$hero-btn-desktop-lh: 40px;
+$hero-spacing-desktop-btn-scroll: 120px;
+
+$hero-scroll-desktop-size: 18px;
+$hero-scroll-desktop-lh: 40px;
+
+// ==========================================================================
+// PARTNER SLIDER SPECIFIC
+// ==========================================================================
+
+// --- Mobile (Base) ---
+$partner-slider-item-height-mobile: 75px;
+$partner-slider-img-max-height-mobile: 75px;
+$partner-slider-pagination-margin-mobile: 30px;
+$partner-slider-bullet-size-mobile: 12px;
+
+// --- Desktop ---
+$partner-slider-padding-desktop: 105px;
+$partner-slider-item-height-desktop: 105px;
+$partner-slider-img-max-height-desktop: 105px;
+$partner-slider-pagination-margin-desktop: 40px;
+$partner-slider-bullet-size-active: 22px;
+$partner-slider-pagination-gap: 15px;
+$partner-slider-pagination-height: 40px;
+$partner-slider-bullet-border-color: #707070;
+
+// ==========================================================================
+// PICTURE NEXT TO TEXT SPECIFIC
+// ==========================================================================
+
+// --- Mobile (Base) ---
+$pic-text-mobile-heading-size: 28px;
+$pic-text-mobile-heading-lh: 34px;
+$pic-text-mobile-heading-margin: 15px;
+
+$pic-text-mobile-body-size: 18px;
+$pic-text-mobile-body-lh: 28px;
+$pic-text-mobile-body-margin: 25px;
+
+$pic-text-mobile-btn-size: 18px;
+$pic-text-mobile-btn-lh: 40px;
+$pic-text-mobile-btn-width: 270px;
+
+// --- Desktop ---
+$pic-text-desktop-heading-size: 44px;
+$pic-text-desktop-heading-lh: 54px;
+$pic-text-desktop-heading-margin: 25px;
+
+$pic-text-desktop-body-size: 20px;
+$pic-text-desktop-body-lh: 30px;
+$pic-text-desktop-body-margin: 30px;
+
+$pic-text-desktop-btn-size: 20px;
+$pic-text-desktop-btn-lh: 40px;
+$pic-text-desktop-btn-width: 320px;
+$pic-text-desktop-cta-margin: 3rem;

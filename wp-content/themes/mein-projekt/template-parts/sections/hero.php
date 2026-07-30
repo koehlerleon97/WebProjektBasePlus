@@ -1,46 +1,29 @@
 <?php
 /**
- * Komponente: Hero Section
- * Beschreibung: Dynamische Hero-Sektion für die Startseite/Stages.
- * Logik: Wird via SCF (Secure Custom Fields) gesteuert.
+ * Component: Hero Section
  *
- * @version 1.1
+ * Dynamic hero section managed via SCF (Secure Custom Fields).
+ *
+ * @version 1.2
  */
 
-// --- Daten-Extraktion aus SCF Fields ---
-
-// Text-Inhalte
+// 1. Data Extraction
 $hero_title        = get_sub_field('hero_title');
 $hero_scroll_info  = get_sub_field('hero_scroll_info');
-
-// Media & Assets
 $hero_image        = get_sub_field('hero_image');
-
-// Call-to-Action (CTA)
 $hero_button_text  = get_sub_field('hero_button_text');
 $hero_button_url   = get_sub_field('hero_button_url');
-
-/**
- * Hinweis zur Struktur:
- * Die 'hero_bullets' sind ein verschachtelter Repeater und werden
- * innerhalb des HTML-Loops direkt verarbeitet.
- */
 ?>
 
 <section class="hero-section position-relative overflow-hidden d-flex align-items-center">
 
-    <!-- Hintergrund-Element: Dekorativer Pfad (Z-Index 0 für Layering) -->
+    <!-- Decorative Background -->
     <div class="hero-background-path z-0"></div>
 
     <div class="container position-relative z-1">
         <div class="row align-items-center g-md-5">
 
-            <!--
-                Content-Spalte (Text & Listen)
-                Responsive Logik:
-                - Mobile: Zweite Spalte (Order-2), um das Bild oben anzuzeigen.
-                - Desktop: Erste Spalte (Order-md-1) für Standard-Layout.
-            -->
+            <!-- Content Column -->
             <div class="col-12 col-md-6 order-2 order-md-1 text-start hero-text-column">
 
                 <?php if ( $hero_title ) : ?>
@@ -71,14 +54,18 @@ $hero_button_url   = get_sub_field('hero_button_url');
                     </div>
                 <?php endif; ?>
 
-                <!-- Desktop Scroll-Indikator -->
+                <!-- Desktop Scroll Indicator -->
                 <?php if ( $hero_scroll_info ) : ?>
                     <div class="scroll-info d-none d-md-flex align-items-center">
-                        <div class="scroll-circle d-flex align-items-center justify-content-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-chevron-double-down" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M1.646 6.646a.5.5 0 0 1 .708 0L8 12.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-                                <path fill-rule="evenodd" d="M1.646 2.646a.5.5 0 0 1 .708 0L8 8.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1 0-.708z"/>
-                            </svg>
+                        <div class="scroll-icon-wrapper">
+                            <?php
+                                $icon_path_desktop = get_template_directory() . '/assets/images/icon_scroll-aYXYbB03.svg';
+                                if ( file_exists( $icon_path_desktop ) ) {
+                                    echo file_get_contents( $icon_path_desktop );
+                                } else {
+                                    echo '<svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M1.646 6.646a.5.5 0 0 1 .708 0L8 12.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1 0-.708z"/></svg>';
+                                }
+                            ?>
                         </div>
                         <span class="scroll-text"><?php echo esc_html($hero_scroll_info); ?></span>
                     </div>
@@ -86,31 +73,30 @@ $hero_button_url   = get_sub_field('hero_button_url');
 
             </div>
 
-            <!--
-                Media-Spalte (Hero-Bild)
-                Responsive Logik:
-                - Mobile: Erste Spalte (Order-1), um visuelle Priorität zu haben.
-                - Desktop: Zweite Spalte (Order-md-2).
-            -->
+            <!-- Media Column (Hero Image) -->
             <div class="col-12 col-md-6 order-1 order-md-2 text-start text-md-end">
                 <?php if ( $hero_image ) : ?>
                     <img src="<?php echo esc_url($hero_image); ?>" alt="<?php echo esc_attr($hero_title); ?>" class="hero-design-img">
                 <?php else : ?>
                     <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded-3 ratio ratio-4x3" style="max-width: 500px;">
-                        <span>Kein Bild ausgewählt</span>
+                        <span>No image selected</span>
                     </div>
                 <?php endif; ?>
             </div>
 
             <?php if ( $hero_scroll_info ) : ?>
-                <!-- Mobile Scroll-Indikator: Zentriert unter dem Bild für bessere User Experience -->
+                <!-- Mobile Scroll Indicator -->
                 <div class="col-12 d-flex d-md-none justify-content-center p-0 order-3">
                     <div class="scroll-info d-flex flex-column align-items-center text-center w-100">
-                        <div class="scroll-circle d-flex align-items-center justify-content-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-double-down" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M1.646 6.646a.5.5 0 0 1 .708 0L8 12.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-                                <path fill-rule="evenodd" d="M1.646 2.646a.5.5 0 0 1 .708 0L8 8.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-                            </svg>
+                        <div class="scroll-icon-wrapper">
+                            <?php
+                                $icon_path_mobile = get_template_directory() . '/assets/images/icon_scroll-aYXYbB03.svg';
+                                if ( file_exists( $icon_path_mobile ) ) {
+                                    echo file_get_contents( $icon_path_mobile );
+                                } else {
+                                    echo '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1.646 6.646a.5.5 0 0 1 .708 0L8 12.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1 0-.708z"/></svg>';
+                                }
+                            ?>
                         </div>
                         <span class="scroll-text"><?php echo esc_html($hero_scroll_info); ?></span>
                     </div>

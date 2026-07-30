@@ -1,38 +1,32 @@
 <?php
-
 /**
- * 1. CONFIGURATION / CONSTANTS
- * Wir bestimmen einmalig ganz oben, in welchem Modus wir arbeiten.
+ * Theme Functions
+ *
+ * Core logic, asset enqueuing, and Vite integration.
+ *
+ * @package Klinika
+ * @version 1.1
  */
-// Wir nutzen die Umgebungsvariable aus Docker.
-// Falls sie nicht existiert, ist is_dev standardmäßig false.
+
+/* --------------------------------------------------------------------------
+ * 1. CONFIGURATION
+ * -------------------------------------------------------------------------- */
+
 define( 'FT_IS_DEV', getenv('WORDPRESS_DEBUG') === 'true' );
 
-/**
+/* --------------------------------------------------------------------------
  * 2. ASSETS ENQUEUE
- * Steuert die Verbindung zwischen WordPress und Vite.
- */
+ * -------------------------------------------------------------------------- */
+
 function ft_enqueue_theme_assets() {
 
     if ( FT_IS_DEV ) {
-        // --- DEVELOPMENT MODE (Vite Server) ---
-
-        // Vite Client für Hot Module Replacement (HMR)
+        // Development Mode: Vite Server (HMR)
         wp_enqueue_script('ft-vite-client', 'http://localhost:5173/@vite/client', array(), null, true);
-
-        // Haupt-JS Datei vom Vite-Server
-        wp_enqueue_script(
-            'ft-theme-js-dev',
-            'http://localhost:5173/src/js/main.js',
-            array(),
-            null,
-            true
-        );
+        wp_enqueue_script('ft-theme-js-dev', 'http://localhost:5173/src/js/main.js', array(), null, true);
 
     } else {
-        // --- PRODUCTION MODE (Build-Dateien) ---
-
-        // CSS aus dem Dist-Ordner (mit Cache-Busting via filemtime)
+        // Production Mode: Build Assets
         $style_file = '/dist/assets/style.css';
         $style_path = get_template_directory_uri() . $style_file;
         $style_abs_path = get_template_directory() . $style_file;
@@ -46,7 +40,6 @@ function ft_enqueue_theme_assets() {
             );
         }
 
-        // JS aus dem Dist-Ordner (mit Cache-Busting via filemtime)
         $js_file = '/dist/assets/main.js';
         $js_path = get_template_directory_uri() . $js_file;
         $js_abs_path = get_template_directory() . $js_file;
@@ -64,14 +57,13 @@ function ft_enqueue_theme_assets() {
 }
 add_action('wp_enqueue_scripts', 'ft_enqueue_theme_assets');
 
-/**
+/* --------------------------------------------------------------------------
  * 3. VITE MODULE SUPPORT
- * Fügt das Attribut type="module" zu den Vite-Scripts hinzu.
- */
+ * -------------------------------------------------------------------------- */
+
 add_filter('script_loader_tag', 'ft_add_type_module_to_vite_scripts', 10, 3);
 
 function ft_add_type_module_to_vite_scripts($tag, $handle, $src) {
-    // Wir prüfen nur unsere eigenen Handles
     $vite_handles = array('ft-theme-js-dev', 'ft-vite-client');
 
     if ( in_array($handle, $vite_handles) ) {

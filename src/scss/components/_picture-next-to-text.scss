@@ -1,31 +1,24 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/bootstrap-config' as bootstrap;
 
-/**
- * Component: Picture next to Text
- * Description: Responsive section with image and text.
- * Mobile: Image top, Text bottom with 20px side padding.
- * Desktop: Side-by-side layout.
- */
 .picture-next-to-text {
     background-color: $brand-offwhite;
     width: 100%;
     overflow: hidden;
 
-    // --- 1. BASIS (MOBILE FIRST) ---
     .pic-text-left-column {
-        padding: 0 20px 20px 20px;
+        padding: 0 $spacing-mobile $spacing-mobile;
     }
 
     .pic-text-right-column {
-        padding: 0 20px;
+        padding: 0 $spacing-mobile;
     }
 
     .pic-image-wrapper {
         width: 100%;
         height: auto;
         aspect-ratio: 350 / 337;
-        border-radius: 10px;
+        border-radius: $radius-sm;
     }
 
     .pic-img-custom {
@@ -33,26 +26,26 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        border-radius: 10px;
+        border-radius: $radius-sm;
     }
 
     .pic-heading {
         font-family: $font-primary;
         font-weight: 700;
-        font-size: 28px;
-        line-height: 34px;
+        font-size: $pic-text-mobile-heading-size;
+        line-height: $pic-text-mobile-heading-lh;
         color: $brand-grey;
         width: 100%;
-        margin-bottom: 15px;
+        margin-bottom: $pic-text-mobile-heading-margin;
     }
 
     .pic-text {
         font-family: $font-primary;
-        font-size: 18px;
-        line-height: 28px;
+        font-size: $pic-text-mobile-body-size;
+        line-height: $pic-text-mobile-body-lh;
         color: $brand-grey;
         width: 100%;
-        margin-bottom: 25px;
+        margin-bottom: $pic-text-mobile-body-margin;
     }
 
     .pic-cta {
@@ -62,22 +55,21 @@
     }
 
     .btn-brand {
-        width: 270px;
-        height: 55px;
+        width: $pic-text-mobile-btn-width;
+        height: $btn-height-mobile;
         background-color: $brand-teal;
-        border-radius: 28px;
-        color: #FFFFFF;
+        border-radius: $radius-md;
+        color: $brand-offwhite;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 0;
-        font-size: 18px;
-        line-height: 40px;
-        font-weight: 700;
+        font-size: $pic-text-mobile-btn-size;
+        font-weight: 600;
         text-decoration: none;
+        line-height: $pic-text-mobile-btn-lh;
     }
 
-    // --- 2. DESKTOP (Ab 768px / md) ---
     @include bootstrap.media-breakpoint-up(md) {
         .pic-text-left-column,
         .pic-text-right-column {
@@ -88,7 +80,7 @@
             width: 440px;
             height: 470px;
             margin-right: auto;
-            border-radius: 10px;
+            border-radius: $radius-sm;
         }
 
         .pic-content {
@@ -96,37 +88,35 @@
         }
 
         .pic-heading {
-            font-size: 44px;
-            line-height: 54px;
-            margin-bottom: 25px;
+            font-size: $pic-text-desktop-heading-size;
+            line-height: $pic-text-desktop-heading-lh;
+            margin-bottom: $pic-text-desktop-heading-margin;
         }
 
         .pic-text {
-            font-size: 20px;
-            line-height: 30px;
-            margin-bottom: 30px;
+            font-size: $pic-text-desktop-body-size;
+            line-height: $pic-text-desktop-body-lh;
+            margin-bottom: $pic-text-desktop-body-margin;
         }
 
         .pic-cta {
-            margin-top: 3rem;
+            margin-top: $pic-text-desktop-cta-margin;
         }
 
         .btn-brand {
-            width: 320px;
-            height: 65px;
-            border-radius: 32px;
-            font-size: 18px;
-            line-height: 40px;
+            width: $pic-text-desktop-btn-width;
+            height: $btn-height-desktop;
+            border-radius: $radius-lg;
+            font-size: $pic-text-desktop-btn-size;
+            line-height: $pic-text-desktop-btn-lh;
         }
     }
 
-    // --- 3. TRANSITION (Tablet / 992px) ---
     @media (max-width: 991.98px) {
-
-        .pic-text-left-column{
-            padding-right: 20px;
+        .pic-text-left-column {
+            padding-right: $spacing-mobile;
         }
-        
+
         .pic-image-wrapper {
             transform: none;
             width: 100%;

@@ -1,8 +1,10 @@
 <?php
 /**
  * Component: Partner Slider
- * Description: Horizontal logo carousel with manual Alt-Tag override and Medialibrary fallback.
  *
+ * Horizontal logo carousel for partner logos.
+ *
+ * @package Klinika
  * @version 1.1
  */
 
@@ -23,7 +25,7 @@ $partner_repeater = 'partner_items';
                                 $custom_alt  = get_sub_field('partner_alt_tag');
 
                                 if ( !empty($partner_logo) ) :
-                                    // Data Extraction (Handle Array or URL)
+                                    // Extract Data (Handle Array or URL)
                                     if ( is_array($partner_logo) ) {
                                         $img_url = $partner_logo['url'];
                                         $medialib_alt = $partner_logo['alt'];
@@ -32,7 +34,7 @@ $partner_repeater = 'partner_items';
                                         $medialib_alt = '';
                                     }
 
-                                    // Accessibility Logic: Manual Override > Medialibrary Alt > Empty
+                                    // Accessibility: Manual Override > Medialibrary Alt
                                     $final_alt = !empty($custom_alt) ? $custom_alt : $medialib_alt;
                                     ?>
 
@@ -59,7 +61,7 @@ $partner_repeater = 'partner_items';
 
                     <div class="swiper-pagination"></div>
                 </div> <!-- .swiper -->
-            </div> <!-- .col-12 -->
-        </div> <!-- .row -->
-    </div> <!-- .container -->
+            </div>
+        </div>
+    </div>
 </section>

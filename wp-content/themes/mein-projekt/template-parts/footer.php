@@ -2,21 +2,17 @@
 /**
  * Template Part: Footer
  *
- * Rendert den Footer basierend auf den SCF-Optionen.
- * Design-Source: Klinika XD-Files
+ * Renders footer links and copyright from SCF options.
+ *
+ * @package Klinika
+ * @version 1.1
  */
 
-    // Daten aus SCF Option Page laden
-    $imprint_text       = get_field('impressum_link_text', 'options');
-    $imprint_url        = get_field('impressum_url', 'options');
-    $privacy_policy_text = get_field('datenschutz_link_text', 'options');
-    $privacy_policy_url  = get_field('datenschutz_url', 'options');
-
-    // Fallbacks, falls die Felder in der Option Page nicht befüllt sind
-    $imprint_text       = $imprint_text ?: 'Imprint';
-    $imprint_url        = $imprint_url ?: '#';
-    $privacy_policy_text = $privacy_policy_text  ?: 'Contact';
-    $privacy_policy_url  = $privacy_policy_url   ?: '#';
+// Data Extraction (SCF Options)
+$imprint_text        = get_field('impressum_link_text', 'options') ?: 'Imprint';
+$imprint_url         = get_field('impressum_url', 'options') ?: '#';
+$privacy_policy_text = get_field('datenschutz_link_text', 'options') ?: 'Contact';
+$privacy_policy_url  = get_field('datenschutz_url', 'options') ?: '#';
 ?>
 
 <footer class="site-footer">

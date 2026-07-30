@@ -5,8 +5,8 @@ section.hero-section {
     background-color: $brand-offwhite;
     min-height: auto;
     height: auto;
-    padding-top: 30px;
-    padding-bottom: 60px;
+    padding-top: $spacing-mobile;
+    padding-bottom: $spacing-desktop;
     position: relative;
 
     @include bootstrap.media-breakpoint-up(md) {
@@ -15,27 +15,37 @@ section.hero-section {
         padding-bottom: 100px;
     }
 
+    // --- BACKGROUND PATH (Layout unverändert) ---
     .hero-background-path {
         display: none;
 
         @include bootstrap.media-breakpoint-up(md) {
             display: block;
             position: absolute;
+            top: 50%;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: $brand-light;
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        @include bootstrap.media-breakpoint-up(lg) {
             top: 96px;
             left: -430px;
             width: 698px;
             height: 608px;
-            background-color: $brand-light;
-            border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+            border-radius: 0 90% 90% 0 / 0 45% 75% 0;
             transform: scaleY(-1);
             opacity: 1;
-            z-index: 0;
         }
     }
 
     .hero-text-column {
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: $spacing-mobile;
+        padding-right: $spacing-mobile;
 
         @include bootstrap.media-breakpoint-up(md) {
             padding-left: calc(var(--bs-gutter-x) * 0.5);
@@ -45,86 +55,119 @@ section.hero-section {
 
     .hero-title {
         font-family: $font-primary;
-        font-size: 30px;
-        line-height: 36px;
         font-weight: bold;
         color: $brand-grey;
         text-align: left;
-        letter-spacing: 0px;
         max-width: 350px;
         width: 100%;
-        margin-top: 10px;
-        margin-bottom: 15px;
 
-        @include bootstrap.media-breakpoint-up(lg) {
-            font-size: 42px;
-            line-height: 52px;
+        // Mobile
+        font-size: $hero-title-mobile-size;
+        line-height: $hero-title-mobile-lh;
+        margin-top: 10px;
+        margin-bottom: $hero-spacing-mobile-title-bullets;
+
+        // Tablet (md)
+        @include bootstrap.media-breakpoint-up(md) {
             max-width: 500px;
             margin-top: 0;
-            margin-bottom: 30px;
+            margin-bottom: $hero-spacing-tablet-title-bullets;
+            font-size: $hero-title-tablet-size;
+            line-height: $hero-title-tablet-lh;
+        }
+
+        // Desktop (lg/xxl)
+        @include bootstrap.media-breakpoint-up(lg) {
+            font-size: $hero-title-desktop-size;
+            line-height: $hero-title-desktop-lh;
+            margin-bottom: $hero-spacing-desktop-title-bullets;
         }
 
         @include bootstrap.media-breakpoint-up(xxl) {
-            font-size: 60px;
-            line-height: 70px;
-            color: $brand-grey;
             max-width: 639px;
             margin-bottom: 40px;
         }
     }
 
     .hero-bullets {
-        margin: 0 0 30px 0;
         padding: 0;
         display: flex;
         flex-direction: column;
-        align-items: left;
         width: 100%;
+
+        // Mobile
+        margin-bottom: $hero-spacing-mobile-bullets-btn;
 
         @include bootstrap.media-breakpoint-up(md) {
             display: inline-block;
             max-width: 480px;
-            margin: 0;
+            margin-bottom: $hero-spacing-tablet-bullets-btn;
+        }
+
+        @include bootstrap.media-breakpoint-up(lg) {
+            margin-bottom: $hero-spacing-desktop-bullets-btn;
         }
 
         li {
             font-family: $font-primary;
-            font-size: 22px;
-            line-height: 26px;
             font-weight: 500;
             color: $brand-sand;
-            margin-bottom: 0.75rem;
             text-align: left;
             width: 100%;
-            max-width: 320px;
+            max-width: 490px;
 
-            @include bootstrap.media-breakpoint-up(lg) {
-                font-size: 24px;
-                line-height: 38px;
-                max-width: none;
+            // Mobile
+            font-size: $hero-bullet-mobile-size;
+            line-height: $hero-bullet-mobile-lh;
+            margin-bottom: $hero-bullet-paragraph-spacing;
+
+            // Tablet
+            @include bootstrap.media-breakpoint-up(md) {
+                font-size: $hero-bullet-tablet-size;
+                line-height: $hero-bullet-tablet-lh;
                 margin-bottom: 0;
             }
 
-            @include bootstrap.media-breakpoint-up(xxl) {
-                font-size: 26px;
-                line-height: 45px;
-                color: $brand-sand;
+            // Desktop
+            @include bootstrap.media-breakpoint-up(lg) {
+                font-size: $hero-bullet-desktop-size;
+                line-height: $hero-bullet-desktop-lh;
             }
-        }
-
-        .bullet-icon {
-            color: $brand-teal;
-            font-weight: bold;
-            user-select: none;
         }
     }
 
     .hero-btn-container {
-        margin-bottom: 30px;
+        // Mobile
+        margin-bottom: $hero-spacing-mobile-btn-scroll;
 
         @include bootstrap.media-breakpoint-up(md) {
             margin-top: 3rem;
-            margin-bottom: 0;
+            margin-bottom: $hero-spacing-tablet-btn-scroll;
+        }
+
+        @include bootstrap.media-breakpoint-up(lg) {
+            margin-bottom: $hero-spacing-desktop-btn-scroll;
+        }
+
+        .btn-brand {
+            font-family: $font-primary;
+            font-weight: 600;
+            text-align: center;
+            // Mobile
+            font-size: $hero-btn-mobile-size;
+            line-height: $hero-btn-mobile-lh;
+
+            // Tablet
+            @include bootstrap.media-breakpoint-up(md) {
+                font-size: $hero-btn-tablet-size;
+                line-height: $hero-btn-tablet-lh;
+            }
+
+            // Desktop
+            @include bootstrap.media-breakpoint-up(lg) {
+                font-size: $hero-btn-desktop-size;
+                line-height: $hero-btn-desktop-lh;
+            }
         }
     }
 
@@ -166,66 +209,66 @@ section.hero-section {
         flex-direction: column;
         align-items: center;
         text-align: center;
+        font-family: $font-primary;
+        color: $brand-grey;
+
+        // Mobile
+        font-size: $hero-scroll-mobile-size;
+        line-height: $hero-scroll-mobile-lh;
 
         @include bootstrap.media-breakpoint-up(md) {
-            margin-top: 114px;
             flex-direction: row;
             align-items: center;
             text-align: left;
+            margin-top: 60px;
+            font-size: $hero-scroll-tablet-size;
+            line-height: $hero-scroll-tablet-lh;
         }
 
-        .scroll-circle {
-            width: 100px;
-            height: 100px;
-            border: 1px dashed $brand-grey;
-            border-radius: 50%;
-            color: $brand-grey;
+        @include bootstrap.media-breakpoint-up(lg) {
+            margin-top: 120px;
+            font-size: $hero-scroll-desktop-size;
+            line-height: $hero-scroll-desktop-lh;
+        }
+
+        // Der neue Container für dein 120px SVG (ersetzt .scroll-circle)
+        .scroll-icon-wrapper {
             flex-shrink: 0;
-            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 12px;
 
+            @include bootstrap.media-breakpoint-up(md) {
+                margin-bottom: 0;
+            }
+
+            // Animation direkt auf das SVG
             svg {
-                width: 16px;
-                height: 16px;
+                height: 94px;
                 animation: gentle-bounce 2s infinite ease-in-out;
             }
 
             @include bootstrap.media-breakpoint-up(md) {
-                width: 140px;
-                height: 140px;
-                margin-bottom: 0;
                 svg {
-                    width: 22px;
-                    height: 22px;
+                    width: 120px; // Deine 120px Größe für Desktop
+                    height: 120px;
                 }
             }
         }
 
         .scroll-text {
-            font-family: $font-primary;
-            font-size: 15px;
-            line-height: 24px;
-            font-weight: 400;
-            color: $brand-grey;
             z-index: 2;
-            margin-left: 0;
-
+            margin-left: 0px;
+            width: 100%;
             @include bootstrap.media-breakpoint-up(md) {
-                font-size: 18px;
-                line-height: 40px;
-                margin-left: -15px;
-                width: 230px;
-                height: 23px;
+                margin-left: -42px;
             }
         }
     }
 
-    .mobile-scroll-container {
-        padding-left: 0;
-    }
-
     @keyframes gentle-bounce {
         0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(6px); }
+        50% { transform: translateY(10px); } // Etwas kräftiger für das große SVG
     }
 }
